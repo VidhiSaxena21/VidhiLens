@@ -1,0 +1,5 @@
+mode,P@3,Recall@3,MRR,nDCG@3,k_candidates
+hybrid_rerank,0.4,0.5667,0.84,0.7105,10
+hybrid_rerank,0.4,0.5667,0.84,0.7105,20
+hybrid_rerank,0.5333,0.7333,0.84,0.7686,30
+hybrid_rerank,0.5333,0.7333,0.84,0.7686,50

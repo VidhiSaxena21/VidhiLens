@@ -1,0 +1,5 @@
+Configuration,Mode,P@3,Recall@3,MRR,nDCG@3,Avg_Latency_ms,Description
+Full Pipeline (Hybrid + Reranker),hybrid_rerank,0.5333,0.7333,0.84,0.7686,1453.19,Dense + Keyword + RRF (k=60) + Cross-Encoder MiniLM Reranker
+Ablation 1: No Reranker (Hybrid RRF only),hybrid,0.4667,0.6667,0.85,0.738,58.2,"Dense + Keyword + RRF (k=60), no cross-encoder reordering"
+Ablation 2: Dense Only (No Keyword/Reranker),dense,0.5333,0.7667,0.8667,0.7249,42.01,BAAI/bge-small-en-v1.5 HNSW cosine distance search only
+Ablation 3: Keyword Only (No Neural Vectors),keyword,0.5333,0.7333,0.85,0.7686,26.35,PostgreSQL GIN tsvector English text search only

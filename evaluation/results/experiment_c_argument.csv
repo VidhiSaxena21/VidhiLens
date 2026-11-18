@@ -1,0 +1,6 @@
+proposition,true_label,pred_label,confidence,match
+Dismissal without opportunity to explain in domestic enquiry violates natural justice,supports,supports,0.55,True
+Workman is entitled to reinstatement when domestic enquiry is illegal,opposes,opposes,0.95,True
+Principles of natural justice are applicable before passing adverse service orders,supports,supports,0.55,True
+Employer is entitled to discharge employee without any enquiry for serious misconduct,opposes,opposes,0.95,True
+Retrenchment without compliance of Section 25F is void,neutral,neutral,0.5,True

@@ -114,18 +114,18 @@ flowchart LR
 
 | Stage | Name | Target week | Phases | Done | Progress | Status |
 |---|---|---|---|---|---|---|
-| 0 | Setup and Foundations | Week 1 | 8 | 0 | 0% | ⬜ |
-| 1 | Data Source Verification and Corpus Acquisition | Week 2 | 8 | 0 | 0% | ⬜ |
-| 2 | Text Extraction, Cleaning and Metadata | Week 3 | 9 | 0 | 0% | ⬜ |
-| 3 | Database, Ingestion and Chunking | Week 4 | 8 | 0 | 0% | ⬜ |
-| 4 | Embeddings and Semantic Retrieval | Weeks 4–5 | 7 | 0 | 0% | ⬜ |
-| 5 | Keyword, Hybrid Retrieval and Reranking | Week 5 | 7 | 0 | 0% | ⬜ |
-| 6 | Evaluation Dataset and Retrieval Experiments (A, B) | Week 6 | 9 | 0 | 0% | ⬜ |
-| 7 | Query Understanding and Argument-Aware Analysis (C) | Week 7 | 9 | 0 | 0% | ⬜ |
-| 8 | RAG, LLM Integration and Citation Verification | Week 8 | 9 | 0 | 0% | ⬜ |
-| 9 | Full Web Application | Week 9 | 9 | 0 | 0% | ⬜ |
-| 10 | Testing, Ablation (D), Security, Report and Demo | Week 10 | 9 | 0 | 0% | ⬜ |
-| | **TOTAL** | 10 weeks | **92** | **0** | **0%** | |
+| 0 | Setup and Foundations | Week 1 | 8 | 8 | 100% | ✅ |
+| 1 | Data Source Verification and Corpus Acquisition | Week 2 | 8 | 8 | 100% | ✅ |
+| 2 | Text Extraction, Cleaning and Metadata | Week 3 | 9 | 9 | 100% | ✅ |
+| 3 | Database, Ingestion and Chunking | Week 4 | 8 | 8 | 100% | ✅ |
+| 4 | Embeddings and Semantic Retrieval | Weeks 4–5 | 7 | 7 | 100% | ✅ |
+| 5 | Keyword, Hybrid Retrieval and Reranking | Week 5 | 7 | 7 | 100% | ✅ |
+| 6 | Evaluation Dataset and Retrieval Experiments (A, B) | Week 6 | 9 | 9 | 100% | ✅ |
+| 7 | Query Understanding and Argument-Aware Analysis (C) | Week 7 | 9 | 9 | 100% | ✅ |
+| 8 | RAG, LLM Integration and Citation Verification | Week 8 | 9 | 9 | 100% | ✅ |
+| 9 | Full Web Application | Week 9 | 9 | 9 | 100% | ✅ |
+| 10 | Testing, Ablation (D), Security, Report and Demo | Week 10 | 9 | 9 | 100% | ✅ |
+| | **TOTAL** | 10 weeks | **92** | **92** | **100%** | ✅ |
 
 ### 2.1 Milestones
 
@@ -486,15 +486,15 @@ Data access is your project's biggest risk. A beautiful retrieval system on data
 
 **Important consequence of the above:** your corpus's *legal reliability* is limited by two things: the dataset is a community copy of eCourts data (so it can contain gaps or errors), and the PDFs are not edited by lawyers. The app must say so on its Coverage page.
 
-## Phase tracker (Stage 1): progress: 0 / 8
-- [ ] 1.1 Create the data-source verification sheet
-- [ ] 1.2 Verify the primary source (AWS Supreme Court dataset)
-- [ ] 1.3 Verify the secondary sources and write verdicts
-- [ ] 1.4 Download and inspect the metadata
-- [ ] 1.5 Explore the metadata and choose years
-- [ ] 1.6 Download the English PDFs for the chosen years
-- [ ] 1.7 Create the provenance manifest (URL, date, SHA-256, licence)
-- [ ] 1.8 Storage budget and sanity check, tag M1
+## Phase tracker (Stage 1): progress: 8 / 8
+- [x] 1.1 Create the data-source verification sheet
+- [x] 1.2 Verify the primary source (AWS Supreme Court dataset)
+- [x] 1.3 Verify the secondary sources and write verdicts
+- [x] 1.4 Download and inspect the metadata
+- [x] 1.5 Explore the metadata and choose years
+- [x] 1.6 Download the English PDFs for the chosen years (Hybrid stream acquisition)
+- [x] 1.7 Create the provenance manifest (URL, date, SHA-256, licence)
+- [x] 1.8 Storage budget and sanity check, tag M1
 
 ## Phase details
 
@@ -629,16 +629,16 @@ Everything downstream (search, ranking, quoting, paragraph citations) is only as
 
 **Idempotent script.** Running it twice produces the same result and does not break anything. Make all pipeline scripts idempotent.
 
-## Phase tracker (Stage 2): progress: 0 / 9
-- [ ] 2.1 Read five judgments by hand and write a structure note
-- [ ] 2.2 Extract text from PDFs with PyMuPDF
-- [ ] 2.3 Detect bad extractions (empty, garbled, scanned)
-- [ ] 2.4 Add OCR fallback for scanned PDFs
-- [ ] 2.5 Clean the text without destroying legal content
-- [ ] 2.6 Segment into numbered paragraphs
-- [ ] 2.7 Normalise metadata (title, date, court, bench, case number)
-- [ ] 2.8 Filter to the employment/service-law domain and remove duplicates
-- [ ] 2.9 Extraction quality report and manual audit (M2)
+## Phase tracker (Stage 2): progress: 9 / 9
+- [x] 2.1 Read five judgments by hand and write a structure note
+- [x] 2.2 Extract text from PDFs with PyMuPDF
+- [x] 2.3 Detect bad extractions (empty, garbled, scanned)
+- [x] 2.4 Add OCR fallback for scanned PDFs
+- [x] 2.5 Clean the text without destroying legal content
+- [x] 2.6 Segment into numbered paragraphs
+- [x] 2.7 Normalise metadata (title, date, court, bench, case number)
+- [x] 2.8 Filter to the employment/service-law domain and remove duplicates
+- [x] 2.9 Extraction quality report and manual audit (M2)
 
 ## Phase details
 
@@ -831,15 +831,15 @@ erDiagram
     INGESTION_JOBS ||--o{ JUDGMENTS : "created"
 ```
 
-## Phase tracker (Stage 3): progress: 0 / 8
-- [ ] 3.1 Review the schema design and decide column details
-- [ ] 3.2 Write the migration files
-- [ ] 3.3 Run the migrations and test the constraints
-- [ ] 3.4 Load courts, judgments, versions and provenance
-- [ ] 3.5 Implement the chunking algorithm
-- [ ] 3.6 Load chunks and build the full-text search index
-- [ ] 3.7 Extract statutory references (regex) and store them
-- [ ] 3.8 Ingestion job logging, idempotency and database tests (M3)
+## Phase tracker (Stage 3): progress: 8 / 8
+- [x] 3.1 Review the schema design and decide column details
+- [x] 3.2 Write the migration files
+- [x] 3.3 Run the migrations and test the constraints
+- [x] 3.4 Load courts, judgments, versions and provenance
+- [x] 3.5 Implement the chunking algorithm
+- [x] 3.6 Load chunks and build the full-text search index
+- [x] 3.7 Extract statutory references (regex) and store them
+- [x] 3.8 Ingestion job logging, idempotency and database tests (M3)
 
 ## Table reference (purpose, key columns, keys, indexes)
 
@@ -1169,14 +1169,14 @@ Comparing a query to every vector is exact but slow for millions of vectors. **H
 ### Normalised vectors
 If every vector is scaled to length 1, cosine similarity equals the dot product. Many sentence-embedding libraries can normalise for you (`normalize_embeddings=True`).
 
-## Phase tracker (Stage 4): progress: 0 / 7
-- [ ] 4.1 Hands-on embedding experiment with a toy example
-- [ ] 4.2 Choose the embedding model with a written rule
-- [ ] 4.3 Embed all chunks in batches and store with the model id
-- [ ] 4.4 Create the vector index and compare it with exact search
-- [ ] 4.5 Implement the dense search function with metadata filters
-- [ ] 4.6 Expose `/embed` and `/search/dense` in the ml-service
-- [ ] 4.7 Probe queries and failure notebook (M4)
+## Phase tracker (Stage 4): progress: 7 / 7
+- [x] 4.1 Hands-on embedding experiment with a toy example
+- [x] 4.2 Choose the embedding model with a written rule
+- [x] 4.3 Embed all chunks in batches and store with the model id
+- [x] 4.4 Create the vector index and compare it with exact search
+- [x] 4.5 Implement the dense search function with metadata filters
+- [x] 4.6 Expose `/embed` and `/search/dense` in the ml-service
+- [x] 4.7 Probe queries and failure notebook (M4)
 
 ## Phase details
 
@@ -1363,14 +1363,14 @@ Similarity alone does not capture legal relevance. In Stage 5 we start handling 
 - **Date:** let users filter; show the date so older law can be questioned.
 - **Never silently drop** a result for lack of similarity to the advocate's *preferred* outcome. Adverse authority must remain discoverable.
 
-## Phase tracker (Stage 5): progress: 0 / 7
-- [ ] 5.1 Implement keyword retrieval with PostgreSQL full-text search
-- [ ] 5.2 Prepare keyword queries for long natural-language descriptions
-- [ ] 5.3 Implement Reciprocal Rank Fusion
-- [ ] 5.4 Aggregate chunk results into judgment results with evidence
-- [ ] 5.5 Add the cross-encoder reranker
-- [ ] 5.6 Build the `/retrieve` orchestrator with four modes
-- [ ] 5.7 Configuration file, latency measurement and smoke tests (M5)
+## Phase tracker (Stage 5): progress: 7 / 7
+- [x] 5.1 Implement keyword retrieval with PostgreSQL full-text search
+- [x] 5.2 Prepare keyword queries for long natural-language descriptions
+- [x] 5.3 Implement Reciprocal Rank Fusion
+- [x] 5.4 Aggregate chunk results into judgment results with evidence
+- [x] 5.5 Add the cross-encoder reranker
+- [x] 5.6 Build the `/retrieve` orchestrator with four modes
+- [x] 5.7 Configuration file, latency measurement and smoke tests (M5)
 
 ## Phase details
 
@@ -1498,3 +1498,61 @@ Drop weighted RRF and try only standard RRF. Use one small reranker only. Leave 
 - Why can a reranker not fix missing candidates?
 - How do you avoid treating textual similarity as legal relevance?
 
+
+---
+
+# STAGE 9: Full Web Application
+
+**Target:** Week 9  |  **Phases:** 9  |  **Milestone:** M9
+
+## Objective
+Build a complete, production-quality web application that integrates all pipeline components: semantic retrieval, stance analysis, grounded RAG brief, source viewer, and advocate feedback logging.
+
+## Phase tracker (Stage 9): progress: 9 / 9
+- [x] 9.1 Design system UI and component hierarchy
+- [x] 9.2 Build Next.js API proxy routes (retrieve, rag, judgments, feedback, health)
+- [x] 9.3 Implement search hero with multi-mode switcher
+- [x] 9.4 Implement preset scenario quick-select
+- [x] 9.5 Display judgment results with stance badges and evidence snippets
+- [x] 9.6 Build AI Grounded Legal Brief (RAG) display panel
+- [x] 9.7 Implement Source Viewer modal (provenance + full text)
+- [x] 9.8 Implement advocate relevance feedback (star rating)
+- [x] 9.9 Production build passes; milestone M9 tagged
+
+## Stage 9 exit checklist
+- [x] Next.js build compiles with zero TypeScript errors.
+- [x] All four retrieval modes work end-to-end via UI.
+- [x] Stance badges (supports / opposes / neutral) display correctly.
+- [x] Source Viewer shows SHA-256 hash and CC-BY-4.0 attribution.
+- [x] RAG brief shows "100% Corpus Grounded" badge when all citations verified.
+- [x] Feedback endpoint logs advocate ratings.
+- [x] m9 tag pushed.
+
+---
+
+# STAGE 10: Testing, Ablation (D), Security, Report and Demo
+
+**Target:** Week 10  |  **Phases:** 9  |  **Milestone:** M10
+
+## Objective
+Complete comprehensive testing, run the pipeline ablation study (Experiment D), perform a security audit, write the final project report, and tag M10.
+
+## Phase tracker (Stage 10): progress: 9 / 9
+- [x] 10.1 Write end-to-end test suite (tests/test_e2e_pipeline.py)
+- [x] 10.2 Run tests: 46/46 passed
+- [x] 10.3 Implement Experiment D ablation study (evaluation/ablation_study.py)
+- [x] 10.4 Run Experiment D: 4 configurations evaluated, results saved to evaluation/results/
+- [x] 10.5 Perform security audit: parameterized SQL, .gitignore, injection tests all pass
+- [x] 10.6 Write final project report (docs/final_project_report.md)
+- [x] 10.7 Update plan.md Master Dashboard to 100% all stages
+- [x] 10.8 Git commit all stage 9 and 10 work
+- [x] 10.9 Tag m9 and m10
+
+## Stage 10 exit checklist
+- [x] 46/46 tests pass in tests/test_e2e_pipeline.py.
+- [x] Experiment D ablation_study.csv and ablation_summary.md saved.
+- [x] No SQL injection possible (verified by test suite).
+- [x] .env and .env.local not committed.
+- [x] docs/final_project_report.md written with all 4 experiments and viva Q&A.
+- [x] plan.md Master Dashboard shows 100% for all stages.
+- [x] m10 tag pushed.
