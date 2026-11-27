@@ -486,3 +486,98 @@ class TestSQLInjectionSafety:
         """Unicode / non-ASCII characters must not crash the pipeline."""
         result = self.retrieve(query="नागरिक सेवा बर्खास्तगी", mode="dense", top_judgments=3)
         assert "judgments" in result
+
+
+# ─────────────────────────────────────────────────────────────────
+# SECTION 9: CORPUS EXPANSION & ROBUSTNESS TESTS (PHASE 7)
+# ─────────────────────────────────────────────────────────────────
+
+class TestExpandedCorpusRobustness:
+    """Validate expanded corpus integrity, duplicate prevention, and edge-case queries."""
+
+    @pytest.fixture(autouse=True)
+    def _load_retrieve(self):
+        from app.retrieval.orchestrator import retrieve
+        self.retrieve = retrieve
+
+    def test_expanded_corpus_integrity_and_embeddings(self, db_conn):
+        """Expanded corpus must have >=50 judgments, zero orphan chunks, and zero missing embeddings."""
+        with db_conn.cursor() as cur:
+            cur.execute("SELECT COUNT(*) FROM judgments;")
+            j_count = cur.fetchone()[0]
+            cur.execute("SELECT COUNT(*) FROM judgment_chunks;")
+            c_count = cur.fetchone()[0]
+            cur.execute(
+                """
+                SELECT COUNT(*) FROM judgment_chunks jc
+                LEFT JOIN chunk_embeddings ce ON jc.id = ce.chunk_id
+                WHERE ce.id IS NULL;
+                """
+            )
+            missing_emb = cur.fetchone()[0]
+            cur.execute(
+                "SELECT COUNT(*) FROM judgment_chunks WHERE judgment_id NOT IN (SELECT id FROM judgments);"
+            )
+            orphans = cur.fetchone()[0]
+
+        assert j_count >= 50, f"Expected >= 50 judgments after expansion, got {j_count}"
+        assert c_count >= 1000, f"Expected >= 1000 chunks after expansion, got {c_count}"
+        assert missing_emb == 0, f"Found {missing_emb} chunks without embeddings"
+        assert orphans == 0, f"Found {orphans} orphan chunks"
+
+    def test_no_duplicate_chunks_per_judgment(self, db_conn):
+        """No judgment should have duplicate (judgment_id, chunk_index) pairs."""
+        with db_conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT COUNT(*) FROM (
+                    SELECT judgment_id, chunk_index, COUNT(*)
+                    FROM judgment_chunks
+                    GROUP BY judgment_id, chunk_index
+                    HAVING COUNT(*) > 1
+                ) dup;
+                """
+            )
+            dup_count = cur.fetchone()[0]
+        assert dup_count == 0, f"Found {dup_count} duplicate (judgment_id, chunk_index) pairs"
+
+    def test_empty_query_handled_gracefully(self):
+        """Empty or whitespace-only query must not crash the orchestrator."""
+        try:
+            res = self.retrieve(query="   ", mode="hybrid_rerank", top_judgments=3)
+            assert isinstance(res.get("judgments"), list)
+        except ValueError:
+            pass
+
+    def test_long_query_over_200_words_handled(self):
+        """A 220-word legal fact pattern must be truncated/handled cleanly without error."""
+        long_q = " ".join(["dismissal domestic enquiry natural justice workman reinstatement"] * 37)
+        assert len(long_q.split()) > 200
+        res = self.retrieve(query=long_q, mode="hybrid_rerank", k_candidates=15, top_judgments=3)
+        assert "judgments" in res
+        assert len(res["judgments"]) > 0
+
+    def test_no_result_keyword_query_returns_empty_list(self):
+        """A non-existent nonsense token in keyword mode must return an empty list."""
+        res = self.retrieve(query="zxqvbnmplkjhgfdsa", mode="keyword", top_judgments=5)
+        assert res["judgments"] == []
+
+    def test_exact_statutory_term_retrieval(self):
+        """Exact statutory terms like 'Article 311' must return matching judgments."""
+        res = self.retrieve(query="Article 311", mode="keyword", top_judgments=5)
+        assert len(res["judgments"]) > 0
+
+    def test_semantic_paraphrase_retrieval(self):
+        """Colloquial paraphrase must retrieve relevant employment precedents in dense mode."""
+        res = self.retrieve(
+            query="firing a worker without letting them defend themselves first",
+            mode="dense",
+            top_judgments=5,
+        )
+        assert len(res["judgments"]) > 0
+
+    def test_malformed_or_empty_filters_handled(self):
+        """Unexpected filter keys must not crash retrieval."""
+        res = self.retrieve(query="misconduct dismissal", mode="keyword", filters={"nonexistent_key": "abc"})
+        assert "judgments" in res
+
